@@ -1,15 +1,806 @@
 <!DOCTYPE html>
 <html lang="tr">
+
 <head>
+
     <meta charset="UTF-8">
-    <title>Sana Bir Sürprizim Var ❤️</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Ecrin ❤️</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+
+            overflow: hidden;
+
+            background:
+                radial-gradient(
+                    circle at center,
+                    #35143d 0%,
+                    #170b20 45%,
+                    #08030c 100%
+                );
+
+            font-family:
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            color: white;
+        }
+
+
+        /* =========================
+           BAŞLANGIÇ EKRANI
+        ========================= */
+
+        .start-screen {
+
+            position: fixed;
+
+            inset: 0;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            z-index: 10;
+
+            transition:
+                opacity 1s ease;
+        }
+
+
+        /* =========================
+           BÜYÜYEN BUTON
+        ========================= */
+
+        #loveButton {
+
+            position: relative;
+
+            width: 190px;
+
+            height: 190px;
+
+            border: none;
+
+            border-radius: 50%;
+
+            cursor: pointer;
+
+            color: white;
+
+            font-size: 23px;
+
+            font-weight: 600;
+
+            letter-spacing: 0.5px;
+
+            background:
+                radial-gradient(
+                    circle at 35% 30%,
+                    #ff91c8,
+                    #ff3f91 45%,
+                    #d91668 100%
+                );
+
+            box-shadow:
+
+                0 0 25px #ff3f91,
+                0 0 60px rgba(255, 63, 145, 0.65),
+                0 0 120px rgba(255, 63, 145, 0.35);
+
+            transition:
+                transform 0.45s cubic-bezier(.17,.67,.25,1.25),
+                box-shadow 0.45s ease;
+
+            z-index: 20;
+
+            animation: buttonFloat 2.5s ease-in-out infinite;
+        }
+
+
+        #loveButton:hover {
+
+            box-shadow:
+
+                0 0 40px #ff5fa5,
+                0 0 90px rgba(255, 63, 145, 0.8),
+                0 0 160px rgba(255, 63, 145, 0.45);
+        }
+
+
+        @keyframes buttonFloat {
+
+            0%,
+            100% {
+
+                transform:
+                    translateY(0);
+            }
+
+            50% {
+
+                transform:
+                    translateY(-10px);
+            }
+        }
+
+
+        /* =========================
+           SON EKRAN
+        ========================= */
+
+        #finalScreen {
+
+            position: fixed;
+
+            inset: 0;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            text-align: center;
+
+            opacity: 0;
+
+            visibility: hidden;
+
+            z-index: 5;
+
+            background:
+
+                radial-gradient(
+                    circle at center,
+                    #5c164e 0%,
+                    #260d2d 35%,
+                    #0b030f 100%
+                );
+
+            transition:
+                opacity 2s ease,
+                visibility 2s ease;
+        }
+
+
+        #finalScreen.active {
+
+            opacity: 1;
+
+            visibility: visible;
+        }
+
+
+        /* =========================
+           MESAJ
+        ========================= */
+
+        .message {
+
+            width: min(900px, 90%);
+
+            padding: 30px;
+
+            position: relative;
+
+            z-index: 50;
+        }
+
+
+        .message h1 {
+
+            margin: 0 0 35px 0;
+
+            font-family:
+                Georgia,
+                "Times New Roman",
+                serif;
+
+            font-size:
+                clamp(38px, 6vw, 75px);
+
+            font-weight: 500;
+
+            line-height: 1.15;
+
+            letter-spacing: 1px;
+
+            color: #fff;
+
+            text-shadow:
+
+                0 0 10px rgba(255,255,255,.8),
+                0 0 30px #ff4f9a,
+                0 0 70px rgba(255, 50, 140, .7);
+
+            opacity: 0;
+
+            transform:
+                translateY(40px)
+                scale(.9);
+
+            transition:
+                opacity 2s ease 1s,
+                transform 2s cubic-bezier(.17,.67,.25,1.2) 1s;
+        }
+
+
+        #finalScreen.active .message h1 {
+
+            opacity: 1;
+
+            transform:
+                translateY(0)
+                scale(1);
+        }
+
+
+        .message p {
+
+            margin: 0;
+
+            font-family:
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            font-size:
+                clamp(19px, 2.5vw, 29px);
+
+            line-height: 1.8;
+
+            color: #ffeaf5;
+
+            text-shadow:
+                0 0 15px rgba(255, 80, 160, .8);
+
+            opacity: 0;
+
+            transform:
+                translateY(30px);
+
+            transition:
+                opacity 2s ease 2s,
+                transform 2s ease 2s;
+        }
+
+
+        #finalScreen.active .message p {
+
+            opacity: 1;
+
+            transform:
+                translateY(0);
+        }
+
+
+        /* =========================
+           KALPLER
+        ========================= */
+
+        .heart {
+
+            position: fixed;
+
+            bottom: -100px;
+
+            color: #ff6eaa;
+
+            font-size: 25px;
+
+            pointer-events: none;
+
+            z-index: 20;
+
+            animation:
+                heartFly linear forwards;
+
+            filter:
+                drop-shadow(0 0 10px #ff4f9a);
+        }
+
+
+        @keyframes heartFly {
+
+            0% {
+
+                transform:
+                    translateY(0)
+                    rotate(0deg)
+                    scale(.5);
+
+                opacity: 0;
+            }
+
+            10% {
+
+                opacity: 1;
+            }
+
+            50% {
+
+                transform:
+                    translateY(-50vh)
+                    rotate(180deg)
+                    scale(1);
+            }
+
+            100% {
+
+                transform:
+                    translateY(-115vh)
+                    rotate(360deg)
+                    scale(.7);
+
+                opacity: 0;
+            }
+        }
+
+
+        /* =========================
+           PARILTILAR
+        ========================= */
+
+        .sparkle {
+
+            position: fixed;
+
+            width: 5px;
+
+            height: 5px;
+
+            border-radius: 50%;
+
+            background: white;
+
+            pointer-events: none;
+
+            z-index: 15;
+
+            box-shadow:
+                0 0 8px white,
+                0 0 18px #ff76b5;
+
+            animation:
+                sparkleAnimation 3s ease-out forwards;
+        }
+
+
+        @keyframes sparkleAnimation {
+
+            0% {
+
+                transform:
+                    scale(0);
+
+                opacity: 0;
+            }
+
+            30% {
+
+                transform:
+                    scale(1.5);
+
+                opacity: 1;
+            }
+
+            100% {
+
+                transform:
+                    scale(0)
+                    translateY(-100px);
+
+                opacity: 0;
+            }
+        }
+
+
+        /* =========================
+           EKRAN FLAŞI
+        ========================= */
+
+        #flash {
+
+            position: fixed;
+
+            inset: 0;
+
+            background: white;
+
+            opacity: 0;
+
+            pointer-events: none;
+
+            z-index: 100;
+        }
+
+
+        #flash.active {
+
+            animation:
+                flashAnimation 1.2s ease;
+        }
+
+
+        @keyframes flashAnimation {
+
+            0% {
+                opacity: 0;
+            }
+
+            35% {
+                opacity: .8;
+            }
+
+            100% {
+                opacity: 0;
+            }
+        }
+
+
+        /* =========================
+           ALT KÜÇÜK YAZI
+        ========================= */
+
+        .small-heart {
+
+            font-size: 35px;
+
+            margin-top: 25px;
+
+            opacity: 0;
+
+            transition:
+                opacity 2s ease 3s;
+
+            filter:
+                drop-shadow(
+                    0 0 15px #ff3f91
+                );
+        }
+
+
+        #finalScreen.active .small-heart {
+
+            opacity: 1;
+        }
+
+    </style>
+
 </head>
+
 
 <body>
 
-    <h1>Sana Bir Sürprizim Var ❤️</h1>
 
-    <p>Buraya kadar geldiysen site çalışıyor demektir.</p>
+    <!-- =========================
+         BAŞLANGIÇ
+    ========================= -->
+
+    <div class="start-screen" id="startScreen">
+
+        <button id="loveButton">
+
+            Ecrin<br>
+            bu tuşa tıkla ❤️
+
+        </button>
+
+    </div>
+
+
+    <!-- =========================
+         SON EKRAN
+    ========================= -->
+
+    <div id="finalScreen">
+
+        <div class="message">
+
+            <h1>
+                İyi ki varsın<br>
+                ecciniimmm ❤️
+            </h1>
+
+            <p>
+
+                Senin her zaman yanındayım
+                <br>
+
+                ve yanında olmaya devam edeceğim bunu sende biliyosun ölene kadar senle düşüp senle kalkıcam iyiki varsın.
+
+                <br><br>
+
+                Seni çok seviyorum. (enescik) ❤️
+
+            </p>
+
+            <div class="small-heart">
+                ❤️
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- EKRAN FLAŞI -->
+
+    <div id="flash"></div>
+
+
+    <script>
+
+        const button =
+            document.getElementById("loveButton");
+
+        const startScreen =
+            document.getElementById("startScreen");
+
+        const finalScreen =
+            document.getElementById("finalScreen");
+
+        const flash =
+            document.getElementById("flash");
+
+
+        /*
+        ==========================================
+        BUTON TIKLAMA SAYACI
+        ==========================================
+        */
+
+        let clickCount = 0;
+
+        const maxClicks = 7;
+
+
+        button.addEventListener("click", function () {
+
+            clickCount++;
+
+
+            /*
+            Her tıklamada butonu büyüt
+            */
+
+            const scale =
+                1 + (clickCount * 0.85);
+
+            button.style.transform =
+                `scale(${scale})`;
+
+
+            /*
+            Her tıklamada parlama artır
+            */
+
+            button.style.boxShadow = `
+
+                0 0 ${30 + clickCount * 10}px #ff3f91,
+
+                0 0 ${70 + clickCount * 20}px
+                rgba(255, 63, 145, .8),
+
+                0 0 ${130 + clickCount * 30}px
+                rgba(255, 63, 145, .5)
+
+            `;
+
+
+            /*
+            Son tıklama
+            */
+
+            if (clickCount >= maxClicks) {
+
+                finishAnimation();
+
+            }
+
+        });
+
+
+        /*
+        ==========================================
+        FİNAL ANİMASYONU
+        ==========================================
+        */
+
+        function finishAnimation() {
+
+
+            /*
+            Ekran flaşı
+            */
+
+            flash.classList.add("active");
+
+
+            /*
+            Başlangıç ekranını kaldır
+            */
+
+            setTimeout(() => {
+
+                startScreen.style.opacity = "0";
+
+            }, 300);
+
+
+            setTimeout(() => {
+
+                startScreen.style.display = "none";
+
+                finalScreen.classList.add("active");
+
+                createHearts();
+
+                createSparkles();
+
+            }, 1100);
+
+        }
+
+
+        /*
+        ==========================================
+        KALP OLUŞTUR
+        ==========================================
+        */
+
+        function createHearts() {
+
+
+            /*
+            İlk büyük dalga
+            */
+
+            for (let i = 0; i < 70; i++) {
+
+                setTimeout(() => {
+
+                    createHeart();
+
+                }, i * 80);
+
+            }
+
+
+            /*
+            Sürekli kalp üret
+            */
+
+            setInterval(() => {
+
+                createHeart();
+
+            }, 300);
+
+        }
+
+
+        function createHeart() {
+
+            const heart =
+                document.createElement("div");
+
+            heart.className = "heart";
+
+            heart.innerHTML =
+                Math.random() > .5
+                    ? "❤️"
+                    : "♡";
+
+
+            heart.style.left =
+                Math.random() * 100 + "vw";
+
+
+            heart.style.fontSize =
+                (18 + Math.random() * 35) + "px";
+
+
+            heart.style.animationDuration =
+                (4 + Math.random() * 5) + "s";
+
+
+            document.body.appendChild(heart);
+
+
+            setTimeout(() => {
+
+                heart.remove();
+
+            }, 9000);
+
+        }
+
+
+        /*
+        ==========================================
+        PARILTILAR
+        ==========================================
+        */
+
+        function createSparkles() {
+
+
+            for (let i = 0; i < 100; i++) {
+
+                setTimeout(() => {
+
+                    createSparkle();
+
+                }, i * 40);
+
+            }
+
+
+            setInterval(() => {
+
+                createSparkle();
+
+            }, 180);
+
+        }
+
+
+        function createSparkle() {
+
+            const sparkle =
+                document.createElement("div");
+
+            sparkle.className =
+                "sparkle";
+
+
+            sparkle.style.left =
+                Math.random() * 100 + "vw";
+
+
+            sparkle.style.top =
+                Math.random() * 100 + "vh";
+
+
+            sparkle.style.animationDuration =
+                (2 + Math.random() * 3) + "s";
+
+
+            document.body.appendChild(sparkle);
+
+
+            setTimeout(() => {
+
+                sparkle.remove();
+
+            }, 4000);
+
+        }
+
+    </script>
 
 </body>
+
 </html>
